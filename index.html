@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maafin Uppa Ya 🥺</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ffd6e8,#ffeef6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+}
+
+.card{
+    width:90%;
+    max-width:430px;
+    background:white;
+    padding:35px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+    position:relative;
+}
+
+h1{
+    color:#ff4d8d;
+    margin-bottom:18px;
+}
+
+p{
+    color:#555;
+    line-height:1.8;
+    font-size:17px;
+}
+
+.buttons{
+    margin-top:30px;
+    position:relative;
+    height:120px;
+}
+
+button{
+    padding:13px 22px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#yes{
+    background:#ff5d99;
+    color:white;
+}
+
+#yes:hover{
+    transform:scale(1.08);
+}
+
+#no{
+    background:#e9e9e9;
+    position:absolute;
+    left:220px;
+    top:0;
+}
+
+#hasil{
+    margin-top:20px;
+    color:#ff4d8d;
+    font-weight:bold;
+    font-size:20px;
+}
+
+.heart{
+    position:fixed;
+    font-size:24px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-10vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Untuk Ahmad Baihaqi 🤍</h1>
+
+<p>
+Uppa minta maap ya... 😞❤️
+<br><br>
+Bukan maksud aku bilang kaya gitu tadi.
+Aku cuma bercanda, tapi ternyata malah bikin kamu kepikiran.
+<br><br>
+Maafin uppa ya...
+Aku bener-bener nggak ada niat nyakitin perasaan kamu. 🥺
+</p>
+
+<div class="buttons">
+<button id="yes">Maafin Uppa Ya? 🥹❤️</button>
+<button id="no">Nggak 😤</button>
+</div>
+
+<div id="hasil"></div>
+
+</div>
+
+<script>
+
+const no=document.getElementById("no");
+const yes=document.getElementById("yes");
+const hasil=document.getElementById("hasil");
+
+function pindah(){
+
+const area=document.querySelector(".buttons");
+
+const maxX=area.clientWidth-90;
+const maxY=area.clientHeight-45;
+
+const x=Math.random()*maxX;
+const y=Math.random()*maxY;
+
+no.style.left=x+"px";
+no.style.top=y+"px";
+
+}
+
+no.addEventListener("mouseover",pindah);
+no.addEventListener("touchstart",function(e){
+e.preventDefault();
+pindah();
+});
+
+yes.onclick=function(){
+
+hasil.innerHTML="🥹❤️ Makasih ya Ahmad Baihaqi... Uppa janji nggak bakal bercanda yang bikin kamu kepikiran lagi. 🤍";
+
+for(let i=0;i<50;i++){
+
+setTimeout(()=>{
+
+const h=document.createElement("div");
+h.className="heart";
+h.innerHTML=Math.random()>0.5?"🤍":"💖";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(2+Math.random()*3)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},5000);
+
+},i*120);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
